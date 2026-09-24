@@ -8,16 +8,17 @@
 | `examples/benchmark/data/` | 50-bubble ground truth; AMBER F1 for classify and resolve |
 | `examples/error/data/` | resolved error bubble, score rises, branch `E` removed |
 | `examples/reads/data/` | MetaMetro reads, coloured CFA, bubble count |
+| `examples/half/` | close-strain assembly comparison |
 | `tests/` | contract tests; graphs are built in code |
 
-Add real fixtures under `tests/data/` or `examples/toy/data/` and document them here. Do not invent datasets.
+Do not invent datasets. Optional coverage of an external heldout CDBG lives in `tests/test_optional.py` and is skipped when that directory is absent.
 
 ## Integrative testing
 
-1. Mandatory unit/contract tests: `pytest -m mandatory`
+1. Mandatory unit and contract tests: `pytest -m mandatory`
 2. CLI write path: `tests/test_integration.py`
 3. Toy: `python examples/toy/run.py` (strain bubble, `decision=strain`)
 4. Benchmark: `python examples/benchmark/run.py` (error F1 and AUROC)
-5. Full suite (optional + toy + any vignettes): GitHub Action `full-tests.yml` on **release** or **workflow_dispatch**
+5. Full suite (optional tests, toy, and any other `examples/*/run.py`): GitHub Action `full-tests.yml` on a published release or `workflow_dispatch`
 
-Required CI on every push/PR: `required-tests.yml` (mandatory only), conda from `environment.yml`.
+Required CI is `.github/workflows/required-tests.yml` (mandatory pytest only, conda from `environment.yml`). It runs on every push and every pull request.

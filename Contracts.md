@@ -1,17 +1,18 @@
 # Contracts
 
-Scaffold contracts from `/start-dev`. Add tool-specific rows when the product spec is known. Change a row only together with tests.
+Public behaviour of BubbleBlower. Change a row only together with tests.
 
 ## Implementation table
 
 | Contract | Implementation |
 |----------|----------------|
-| Single version source (`VERSION`) | baseline (`bubbleblower.__version__` reads `VERSION`) |
-| CLI `--version` and JSON run | baseline (`bubbleblower.cli.main`) |
-| Pipeline result keys `status`, `ok`, `input_path` | baseline (`bubbleblower.baseline.run_pipeline`) |
-| Conda-only install (`environment.yml`) | baseline (env file + `PYTHONPATH=src`) |
-| Mandatory pytest on every commit | baseline (`pytest -m mandatory`) |
-| Optional pytest on release / manual | baseline (`pytest -m optional` placeholder `pass`) |
+| Single version source (`VERSION`) | `bubbleblower.__version__` reads `VERSION` |
+| CLI `--version` and JSON run | `bubbleblower.cli.main` |
+| Pipeline result keys `status`, `ok`, `input_path` | `bubbleblower.baseline.run_pipeline` |
+| Conda-only install (`environment.yml`) | env file sets `PYTHONPATH=src` |
+| Mandatory pytest on every commit | `pytest -m mandatory` |
+| Optional pytest on release or manual dispatch | `pytest` (includes `tests/test_optional.py`; skipped when the heldout CDBG is absent) |
+| Required GitHub Action on every push and pull request | `.github/workflows/required-tests.yml` |
 | Toy example runs the tool | `examples/toy/run.py` classifies the strain bubble |
 | Bubble detection | `bubbleblower.detect.detect_bubbles` |
 | Coverage classifier does not edit | `bubbleblower.classify.classify_bubble` |
@@ -23,5 +24,5 @@ Scaffold contracts from `/start-dev`. Add tool-specific rows when the product sp
 | Read-level graph via MetaMetro | `examples/reads/run.py` |
 | AMBER F1 (primary quality metric) | `bubbleblower.evaluate.amber_f1` |
 | Colour-aware global score | `bubbleblower.score.score_graph` |
-| English docs on public APIs | baseline (module/function docstrings) |
-| No `git push` unless the human asks | baseline (rule `no-push`) |
+| Graph-only debubblers | `bubbleblower.debubblers` (`kmer_divergence`, `colour_topology`) |
+| English docs on public APIs | module and function docstrings |

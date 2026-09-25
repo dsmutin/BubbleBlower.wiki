@@ -1,8 +1,10 @@
 # BubbleBlower🫧 <img src="BubbleBlower.png" align="right" width="150" alt="BubbleBlower logo">
 
-Iterative debubbling of totally coloured assembly graphs.
+Iterative debubbling of a MetaMetro ToCUMG (totally coloured universal metagenomic graph).
 
-Strain variation and sequencing error both appear as bubbles. BubbleBlower classifies those bubbles on a graph whose nodes and links already carry taxon colours, then applies a reversible edit only when a colour-aware global score rises. True strain branches are kept.
+The graph is an input. BubbleBlower adopts a ToCUMG from `cfa_to_cdbg` or `load_cdbg`, or binds a coloured graph tensor to that same ToCUMG. It does not assemble unitigs. GFA and MEGAHIT FASTG enter through MetaMetro `gfa_to_cfa` and `fastg_to_cfa`.
+
+Strain variation and sequencing error both appear as bubbles. A colour-aware score keeps an edit only when that score rises.
 
 Repository: https://github.com/dsmutin/BubbleBlower
 
@@ -11,22 +13,32 @@ Version: repository file `VERSION`.
 ## How it works
 
 ```
-coloured CDBG → detect bubbles → classify (no edit)
-                     ↓
-              greedy / beam / MCMC
-                     ↓
-    resolved CDBG + bubble_results.tsv + edit_history.tsv + state_scores.tsv
+ToCUMG or CGT bound to that ToCUMG
+        ↓
+  detect bubbles → Bayesian posterior (no edit)
+        ↓
+  greedy / beam / MCMC
+        ↓
+resolved ToCUMG + bubble_results.tsv + edit_history.tsv + state_scores.tsv
 ```
 
-1. Load a MetaMetro CDBG, or the built-in two-taxon strain bubble.
+1. Load a ToCUMG, or the built-in strain bubble. That bubble is a CFA compacted by MetaMetro.
 2. Detect bubbles between a shared source and sink.
-3. Classify each bubble as sequencing error, strain variation, or other. The classifier does not edit the graph.
-4. Search pops, splits, and same-colour merges. An edit is kept only when the score rises.
-5. Write the resolved graph and the three tables above.
+3. Classify each bubble. `coverage` is a Poisson posterior (`coverage-poisson-1`). `multimodal` adds colour equality, long-read linkage, and k-mer support. Neither posterior edits the graph.
+4. Search pops, splits, and same-colour merges. An edit is kept only when the score rises. Search is greedy, beam, or MCMC.
+5. Write the resolved ToCUMG and the three tables above.
 
-Graph-only modes `kmer_divergence` and `colour_topology` decide pop, retain, or split from sequence and colour features. They do not read ground-truth labels.
+`kmer_divergence` and `colour_topology` are fixed thresholds. They label a simple bubble as error, variation, or multi, then pop, retain, or split.
 
-The primary quality metric is AMBER F1, the harmonic mean of purity and completeness.
+## Not in the code
+
+- An iteration is not yet "merge two nodes and union their colours" or "split one node and partition its colour". Adjacent merge requires equal colours. A split copies the full colour set onto every piece.
+- There is no binary 0/1 colour mask and no gradual colour weight in `[0, 1]`.
+- Nothing chooses merge versus split. The Bayesian posteriors reweight a pop. The two debubblers are thresholds, not a trained model.
+- The MetaMetro NumPy GCN and the PyTorch Geometric GCN are not called.
+- Those two edits are not compared with assembler bubble removal on AMBER F1, contig F1, misassemblies, mismatches, N50, and runtime.
+- The 50-bubble AMBER F1 run uses CFA fixture labels, not the taxid assigned to each read before metagenome generation.
+- Accepted edits allocate unitig records on the ToCUMG. They do not use MetaMetro `EditProposal`.
 
 ## Pages
 

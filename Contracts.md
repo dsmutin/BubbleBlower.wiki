@@ -8,7 +8,7 @@ Public behaviour of BubbleBlower. Change a row only together with tests.
 |----------|----------------|
 | Single version source (`VERSION`) | `bubbleblower.__version__` reads `VERSION` |
 | CLI `--version` and JSON run | `bubbleblower.cli.main` |
-| Pipeline result keys `status`, `ok`, `input_path` | `bubbleblower.baseline.run_pipeline` |
+| Demo result keys `status`, `ok`, `input_path` (CLI run without a graph) | `bubbleblower.pipeline.run_demo` |
 | Conda-only install (`environment.yml`) | env file sets `PYTHONPATH=src` |
 | Mandatory pytest on every commit | `pytest -m mandatory` |
 | Optional pytest on release or manual dispatch | `pytest` (includes `tests/test_optional.py`; skipped when the heldout CDBG is absent) |
@@ -24,6 +24,8 @@ Public behaviour of BubbleBlower. Change a row only together with tests.
 | 50-bubble graph-only benchmark | `bubbleblower.generate.generate_bubble_benchmark` (seed 42) |
 | Beam search and MCMC | `bubbleblower.search.beam_search`, `mcmc_search` |
 | Output tables and resolved ToCUMG | `bubbleblower.report.write_result` |
+| `state_scores.tsv` columns `iteration, state_id, score, coverage_score, likelihood_score, topology_penalty, complexity_penalty, colour_score, n_forks, n_bubbles, n_instances`; `n_bubbles` is `len(detect_bubbles(graph))` for that state | `bubbleblower.report`, `bubbleblower.score.Score` |
+| Example runners read a MetaMetro bench build under `{root}/data/bench`; `root=` or `$BUBBLEBLOWER_BENCH_ROOT`, else the MetaMetro repository | `bubbleblower.bench_input.ensure_bench`, `load_bench_graph` |
 | Read-level graph via MetaMetro | `examples/reads/run.py` adopts `cfa_to_cdbg` |
 | AMBER F1 (primary quality metric) | `bubbleblower.evaluate.amber_f1` |
 | Colour-aware global score | `bubbleblower.score.score_graph` |

@@ -8,10 +8,10 @@
 | `examples/benchmark/data/` | 50-bubble ground truth; AMBER F1 for classify and resolve |
 | `examples/error/data/` | resolved error bubble; score rises; CFA member `E` is removed |
 | `examples/reads/data/` | MetaMetro reads and the compacted ToCUMG. That graph has no simple bubble |
-| `examples/half/` | close-strain assembly comparison; local only |
+| `examples/half/` | close-strain assembly comparison; local only. `examples/half/data` keeps its metrics JSONs in git |
 | `tests/` | contract tests; fixture graphs are CFA records compacted by MetaMetro |
 
-Do not invent datasets. Optional coverage of an external heldout CDBG lives in `tests/test_optional.py` and is skipped when that directory is absent.
+The toy, benchmark, error, and reads `data/` folders are written by each `run.py` and are not tracked in git. Do not invent datasets. Optional coverage of an external heldout CDBG lives in `tests/test_optional.py` and is skipped when that directory is absent.
 
 ## Integrative testing
 

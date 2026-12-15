@@ -40,6 +40,22 @@ resolved ToCUMG + bubble_results.tsv + edit_history.tsv + state_scores.tsv
 - The 50-bubble AMBER F1 run uses CFA fixture labels, not the taxid assigned to each read before metagenome generation.
 - Accepted edits allocate unitig records on the ToCUMG. They do not use MetaMetro `EditProposal`.
 
+## CLI
+
+```bash
+bubbleblower --version
+bubbleblower                                   # built-in strain bubble, prints JSON
+bubbleblower --cdbg path/to/cdbg --out-dir out --search greedy
+```
+
+`--search` is `greedy` (default), `beam`, or `mcmc`; `none` is a deprecated alias for `greedy`. With `--cdbg`, the directory must hold `node_coverage.tsv` (`unitig_id`, `coverage`) and `link_coverage.tsv` (`link_id`, `coverage`) for every unitig and link, or the CLI stops with a `ValueError`. Coverage is never inferred.
+
+`examples/benchmark/run.py --namespace <name>` picks the MetaMetro colouring namespace (default `composition`; `none` drops every colour layer). A missing namespace, or gold `taxon`, raises `ContractError`: one line on stderr, no `metrics.json`, exit 2. A failed quality gate exits 1.
+
+## MetaMetro pin
+
+BubbleBlower is tested against MetaMetro 0.25.20 (`d880e87`), pinned in `environment.yml`, `required-tests.yml`, `full-tests.yml`, and CONTRIBUTING.md. MetaMetro is not on PyPI, so `pyproject.toml` declares only numpy, pyyaml, matplotlib, and pillow.
+
 ## Pages
 
 - [Contracts](Contracts)

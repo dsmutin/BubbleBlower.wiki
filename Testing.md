@@ -18,7 +18,12 @@ The toy, benchmark, error, and reads `data/` folders are written by each `run.py
 1. Mandatory unit and contract tests: `pytest -m mandatory`
 2. CLI write path: `tests/test_integration.py`
 3. Toy: `python examples/toy/run.py` (strain bubble, `decision=strain`)
-4. Benchmark: `python examples/benchmark/run.py` (error F1 and AUROC)
-5. Full suite (optional tests, toy, and any other `examples/*/run.py`): GitHub Action `full-tests.yml` on a published release or `workflow_dispatch`
+4. Benchmark: `python examples/benchmark/run.py` (AMBER F1, AUROC, delta_score; `--namespace` as on [Home](Home)); exit 2 on `ContractError`, 1 on a failed gate
+5. Error: `python examples/error/run.py` (score rises; CFA member `E` is removed)
+6. Reads: `python examples/reads/run.py` (MetaMetro reads to a ToCUMG with no simple bubble)
+7. Install: `tests/test_install.py` pip-installs the package with `--target` and checks that `--version` matches `VERSION`
+8. Full suite (optional tests plus toy, error, reads, and benchmark examples): GitHub Action `full-tests.yml` on a published release or `workflow_dispatch`, with MetaMetro 0.25.20 (`d880e87`)
+
+`examples/half/run.py` is not run in CI. It needs local inputs under `examples/half/work/close/` and minimap2 from `MINIMAP2` or `PATH`; without them it lists what is missing and exits 2.
 
 Required CI is `.github/workflows/required-tests.yml` (mandatory pytest only, conda from `environment.yml`). It runs on every push and every pull request.

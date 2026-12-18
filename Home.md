@@ -48,7 +48,7 @@ bubbleblower                                   # built-in strain bubble, prints 
 bubbleblower --cdbg path/to/cdbg --out-dir out --search greedy
 ```
 
-`--search` is `greedy` (default), `beam`, or `mcmc`; `none` is a deprecated alias for `greedy`. With `--cdbg`, the directory must hold `node_coverage.tsv` (`unitig_id`, `coverage`) and `link_coverage.tsv` (`link_id`, `coverage`) for every unitig and link, or the CLI stops with a `ValueError`. Coverage is never inferred.
+`--search` is `greedy` (default), `beam`, or `mcmc`; `none` is a deprecated alias for `greedy`. With `--cdbg`, pass either a CDBG directory with `node_coverage.tsv` and `link_coverage.tsv` for every unitig and link, or a MetaMetro bench directory (or its `cdbg/` beside a sibling `../cfa/`) to adopt CFA coverage. Otherwise the CLI stops with a `ValueError`.
 
 `examples/benchmark/run.py --namespace <name>` picks the MetaMetro colouring namespace (default `composition`; `none` drops every colour layer). A missing namespace, or gold `taxon`, raises `ContractError`: one line on stderr, no `metrics.json`, exit 2. A failed quality gate exits 1.
 

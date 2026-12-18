@@ -6,7 +6,7 @@ Public behaviour of BubbleBlower. Change a row only together with tests.
 
 | Contract | Implementation |
 |----------|----------------|
-| Single version source (`VERSION`) | `bubbleblower.__version__` reads `VERSION` |
+| Single version source (`VERSION`) | `bubbleblower.__version__` reads `VERSION` in a `src/` checkout and distribution metadata (`importlib.metadata`) in an installed package |
 | CLI `--version` and JSON run | `bubbleblower.cli.main` |
 | Demo result keys `status`, `ok`, `input_path` (CLI run without a graph) | `bubbleblower.pipeline.run_demo` |
 | Conda-only install (`environment.yml`) | env file sets `PYTHONPATH=src` |

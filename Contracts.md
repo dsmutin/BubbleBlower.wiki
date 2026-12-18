@@ -24,7 +24,7 @@ Public behaviour of BubbleBlower. Change a row only together with tests.
 | 50-bubble graph-only benchmark | `bubbleblower.generate.generate_bubble_benchmark` (seed 42) |
 | Beam search and MCMC | `bubbleblower.search.beam_search`, `mcmc_search` |
 | Output tables and resolved ToCUMG | `bubbleblower.report.write_result` |
-| `state_scores.tsv` columns `iteration, state_id, score, coverage_score, likelihood_score, topology_penalty, complexity_penalty, colour_score, n_forks, n_bubbles, n_instances`; `n_bubbles` is `len(detect_bubbles(graph))` for that state | `bubbleblower.report`, `bubbleblower.score.Score` |
+| `state_scores.tsv` columns `iteration, state_id, score, coverage_score, likelihood_score, topology_penalty, complexity_penalty, colour_score, read_support_score, n_forks, n_bubbles, n_instances`; `n_bubbles` is `len(detect_bubbles(graph))` for that state | `bubbleblower.report`, `bubbleblower.score.Score` |
 | Example runners read a MetaMetro bench build under `{root}/data/bench`; `root=` or `$BUBBLEBLOWER_BENCH_ROOT`, else the MetaMetro repository | `bubbleblower.bench_input.ensure_bench`, `load_bench_graph` |
 | Read-level graph via MetaMetro | `examples/reads/run.py` adopts `cfa_to_cdbg` |
 | AMBER F1 (primary quality metric) | `bubbleblower.evaluate.amber_f1` |

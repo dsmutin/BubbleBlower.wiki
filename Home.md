@@ -25,7 +25,7 @@ resolved ToCUMG + bubble_results.tsv + edit_history.tsv + state_scores.tsv
 1. Load a ToCUMG, or the built-in strain bubble. That bubble is a CFA compacted by MetaMetro.
 2. Detect bubbles between a shared source and sink.
 3. Classify each bubble. `coverage` is a Poisson posterior (`coverage-poisson-1`). `multimodal` adds colour equality, long-read linkage, and k-mer support. Neither posterior edits the graph.
-4. Search pops, splits, and same-colour merges. An edit is kept only when the score rises. Search is greedy, beam, or MCMC.
+4. Search proposes pops and splits (`search.propose_edits`). An edit is kept only when the score rises. Search is greedy, beam, or MCMC. Same-colour merging lives separately in `debubblers.compact_same_colour` (`edits.merge_adjacent`).
 5. Write the resolved ToCUMG and the three tables above.
 
 `kmer_divergence` and `colour_topology` are fixed thresholds. They label a simple bubble as error, variation, or multi, then pop, retain, or split.

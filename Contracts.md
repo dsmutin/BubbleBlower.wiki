@@ -49,8 +49,8 @@ Unitig ids are assigned by MetaMetro. CFA node ids stay on `unitig.members`.
 | Edits go through MetaMetro `EditProposal` | Edits allocate unitig records on the existing ToCUMG |
 
 
-## Wave 4 contracts (0.17.1–0.17.3)
+## Wave 4 contracts (0.17.1–0.17.6)
 
 - **Split colour partitioning (`#281`, `0.17.1`):** `edits.split_instance` accepts optional `colour_masks` (binary `0`/`1` masks per split group) or `colour_weights` (per-colour weights in `[0, 1]`, stored on `AssemblyGraph.colour_weights`). `revert` / `restore_split` restores the original unitig `color_ids` and `colour_weights`.
-- **Launch criterion (`#235`, `0.17.2`):** `classify.choose_launch_action` returns a `LaunchDecision` (`"merge"`, `"split"`, or `"none"`) used in `greedy_search`, `beam_search`, and `mcmc_search` (recorded on `SearchResult.launch_decisions`).
-- **Pre-generation read taxids (`#277`, `0.17.3`):** `bench_input.load_read_taxids` loads `ground_truth/read_to_genome.tsv` for evaluation only and raises `ContractError` when the table is missing; `examples/benchmark/run.py` exposes `--require-read-taxids` / `--read-taxids-from` without feeding `taxon` colours into the graph.
+- **Launch criterion (`#235`, `0.17.2`, `0.17.5`):** `classify.choose_launch_action` returns a `LaunchDecision` (`"merge"`, `"split"`, or `"none"`) that gates `search.propose_edits` in `greedy_search`, `beam_search`, and `mcmc_search` (`"merge"` proposes only `pop`, `"split"` proposes only colour-masked `split`, `"none"` proposes no edits).
+- **Pre-generation read taxids (`#277`, `0.17.3`, `0.17.6`):** `bench_input.load_read_taxids` strictly validates `ground_truth/read_to_genome.tsv` (raising `ContractError` when missing, empty, blank, or containing duplicate `read_id`s), and `bench_input.read_taxid_colours` derives evaluation-only per-unitig genome taxids for read-level benches (`examples/reads/run.py`, `--require-read-taxids` / `--read-taxids-from` in `examples/benchmark/run.py`) without injecting `taxon` into input colours. Full default enforcement on `examples/benchmark/run.py` waits on a read-level 50-bubble bench with `read_to_genome.tsv` in MetaMetro.

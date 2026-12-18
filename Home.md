@@ -60,3 +60,4 @@ BubbleBlower is tested against MetaMetro 0.30.8 (`1c78ec9`), pinned in `environm
 
 - [Contracts](Contracts)
 - [Testing](Testing)
+- [Bootstrap](Bootstrap) — `--bootstrap B` confidence tables and resampling axes

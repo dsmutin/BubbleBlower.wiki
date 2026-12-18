@@ -22,7 +22,7 @@ The toy, benchmark, error, and reads `data/` folders are written by each `run.py
 5. Error: `python examples/error/run.py` (score rises; CFA member `E` is removed)
 6. Reads: `python examples/reads/run.py` (MetaMetro reads to a ToCUMG with no simple bubble)
 7. Install: `tests/test_install.py` pip-installs the package with `--target` and checks that `--version` matches `VERSION`
-8. Full suite (optional tests plus toy, error, reads, and benchmark examples): GitHub Action `full-tests.yml` on a published release or `workflow_dispatch`, with MetaMetro 0.25.20 (`d880e87`)
+8. Full suite (optional tests plus toy, error, reads, and benchmark examples): GitHub Action `full-tests.yml` on a published release or `workflow_dispatch`, with MetaMetro 0.30.8 (`1c78ec9`)
 
 `examples/half/run.py` is not run in CI. It needs local inputs under `examples/half/work/close/` and minimap2 from `MINIMAP2` or `PATH`; without them it lists what is missing and exits 2.
 

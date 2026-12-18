@@ -47,3 +47,10 @@ Unitig ids are assigned by MetaMetro. CFA node ids stay on `unitig.members`.
 | Compare those edits with assembler bubble removal on AMBER F1, contig F1, misassemblies, mismatches, N50, and runtime | Not in the tree. The 50-bubble run reports AMBER F1 on fixture colours |
 | Benchmark colours are the taxid assigned before metagenome generation | The 50-bubble colours are CFA fixture labels |
 | Edits go through MetaMetro `EditProposal` | Edits allocate unitig records on the existing ToCUMG |
+
+
+## Wave 4 contracts (0.17.1–0.17.3)
+
+- **Split colour partitioning (`#281`, `0.17.1`):** `edits.split_instance` accepts optional `colour_masks` (binary `0`/`1` masks per split group) or `colour_weights` (per-colour weights in `[0, 1]`, stored on `AssemblyGraph.colour_weights`). `revert` / `restore_split` restores the original unitig `color_ids` and `colour_weights`.
+- **Launch criterion (`#235`, `0.17.2`):** `classify.choose_launch_action` returns a `LaunchDecision` (`"merge"`, `"split"`, or `"none"`) used in `greedy_search`, `beam_search`, and `mcmc_search` (recorded on `SearchResult.launch_decisions`).
+- **Pre-generation read taxids (`#277`, `0.17.3`):** `bench_input.load_read_taxids` loads `ground_truth/read_to_genome.tsv` for evaluation only and raises `ContractError` when the table is missing; `examples/benchmark/run.py` exposes `--require-read-taxids` / `--read-taxids-from` without feeding `taxon` colours into the graph.

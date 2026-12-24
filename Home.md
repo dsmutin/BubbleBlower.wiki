@@ -54,7 +54,7 @@ bubbleblower --cdbg path/to/cdbg --out-dir out --search greedy
 
 ## MetaMetro pin
 
-BubbleBlower is tested against MetaMetro 0.30.8 (`1c78ec9`), pinned in `environment.yml`, `required-tests.yml`, `full-tests.yml`, and CONTRIBUTING.md. MetaMetro is not on PyPI, so `pyproject.toml` declares only numpy, pyyaml, matplotlib, and pillow.
+BubbleBlower is tested against MetaMetro 0.37.0 (`1c7198e`), pinned in `environment.yml`, `required-tests.yml`, `full-tests.yml`, and CONTRIBUTING.md. MetaMetro is not on PyPI, so `pyproject.toml` declares only numpy, pyyaml, matplotlib, and pillow.
 
 ## Pages
 

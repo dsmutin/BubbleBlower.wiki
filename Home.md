@@ -25,7 +25,7 @@ resolved ToCUMG + bubble_results.tsv + edit_history.tsv + state_scores.tsv
 1. Load a ToCUMG, or the built-in strain bubble. That bubble is a CFA compacted by MetaMetro.
 2. Detect bubbles between a shared source and sink.
 3. Classify each bubble. `coverage` is a Poisson posterior (`coverage-poisson-1`). `multimodal` adds colour equality, long-read linkage, and k-mer support. Neither posterior edits the graph.
-4. Search proposes pops, splits, merges, and link cuts (`search.propose_edits`). Accepted edits (`pop_branch`, `cut_link`, `merge_adjacent`, `merge_instances`, `split_unitig_boundary`, `split_instance`) build MetaMetro `EditProposal` objects and apply them via `apply_edit_proposal` (`edits.py`), with reversible `revert` restoring graph state and provenance (note: MetaMetro 0.37.0 has no `duplicate_unitig` op, so cloned copies in `split_instance`/`duplicate_instance` are still allocated locally before proposal application). Search is greedy, beam, or MCMC. Same-colour merging lives separately in `debubblers.compact_same_colour` (`edits.merge_adjacent`).
+4. Search proposes pops, splits, merges, and link cuts (`search.propose_edits`). Accepted edits (`pop_branch`, `cut_link`, `merge_adjacent`, `merge_instances`, `split_unitig_boundary`, `split_instance`) build MetaMetro `EditProposal` objects and apply them via `apply_edit_proposal` (`edits.py`), with reversible `revert` restoring graph state and provenance (note: MetaMetro 0.39.0 has no `duplicate_unitig` op, so cloned copies in `split_instance`/`duplicate_instance` are still allocated locally before proposal application). Search is greedy, beam, or MCMC. Same-colour merging lives separately in `debubblers.compact_same_colour` (`edits.merge_adjacent`).
 5. Write the resolved ToCUMG and the three tables above.
 
 `kmer_divergence` and `colour_topology` are fixed thresholds. They label a simple bubble as error, variation, or multi, then pop, retain, or split.
@@ -53,7 +53,7 @@ bubbleblower --cdbg path/to/cdbg --out-dir out --search greedy
 
 ## MetaMetro pin
 
-BubbleBlower is tested against MetaMetro 0.37.0 (`1c7198e`), pinned in `environment.yml`, `required-tests.yml`, `full-tests.yml`, and CONTRIBUTING.md. MetaMetro is not on PyPI, so `pyproject.toml` declares only numpy, pyyaml, matplotlib, and pillow.
+BubbleBlower is tested against MetaMetro 0.39.0 (`c88384e`), pinned in `environment.yml`, `required-tests.yml`, `full-tests.yml`, and CONTRIBUTING.md. MetaMetro is not on PyPI, so `pyproject.toml` declares only numpy, pyyaml, matplotlib, and pillow.
 
 ## Pages
 
